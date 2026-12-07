@@ -1,33 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prelude Case Study | FastAPI Music Metadata Service</title>
-    <meta name="description" content="Case study for Prelude, a FastAPI, PostgreSQL, Redis and Celery service that caches MusicBrainz metadata and rate-limits outbound requests.">
-    <meta name="author" content="Morgan Bennett">
-    <meta name="theme-color" content="#f0ebe8">
-    <link rel="canonical" href="https://www.marsphobos.com/projects/prelude/">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <meta property="og:type" content="article">
-    <meta property="og:site_name" content="Morgan Bennett">
-    <meta property="og:title" content="Prelude Case Study | FastAPI Music Metadata Service">
-    <meta property="og:description" content="A self-caching, rate-limited gateway to MusicBrainz built for the rest of my music app stack.">
-    <meta property="og:url" content="https://www.marsphobos.com/projects/prelude/">
-    <meta property="og:image" content="https://www.marsphobos.com/assets/projects/prelude.jpg">
-    <meta property="og:image:alt" content="Prelude backend service project screenshot">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Prelude Case Study">
-    <meta name="twitter:description" content="A FastAPI service for cached and rate-limited MusicBrainz metadata.">
-    <meta name="twitter:image" content="https://www.marsphobos.com/assets/projects/prelude.jpg">
-    <meta name="twitter:site" content="@mars_ph0b05">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.marsphobos.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://www.marsphobos.com/projects/"},{"@type":"ListItem","position":3,"name":"Prelude","item":"https://www.marsphobos.com/projects/prelude/"}]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Prelude","applicationCategory":"DeveloperApplication","operatingSystem":"Web","image":"https://www.marsphobos.com/assets/projects/prelude.jpg","description":"A self-caching, rate-limited MusicBrainz gateway built on FastAPI, PostgreSQL, Redis and Celery.","author":{"@type":"Person","name":"Morgan Bennett","url":"https://www.marsphobos.com/"}}</script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f0ebe8">
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Prelude Case Study | Shared Music Catalogue</title>
+<meta name="description" content="How Prelude gives Resleeve and Score one cached, rate-limited catalogue for music metadata.">
+<link rel="canonical" href="https://www.marsphobos.com/projects/prelude/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Morgan Bennett">
+<meta property="og:title" content="Prelude Case Study | Shared Music Catalogue">
+<meta property="og:description" content="How Prelude gives Resleeve and Score one cached, rate-limited catalogue for music metadata.">
+<meta property="og:url" content="https://www.marsphobos.com/projects/prelude/">
+<meta property="og:image" content="https://www.marsphobos.com/assets/projects/prelude.jpg">
+<meta property="og:image:alt" content="Prelude catalogue service project image">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prelude Case Study | Shared Music Catalogue">
+<meta name="twitter:description" content="How Prelude gives Resleeve and Score one cached, rate-limited catalogue for music metadata.">
+<meta name="twitter:image" content="https://www.marsphobos.com/assets/projects/prelude.jpg">
+<meta name="twitter:image:alt" content="Prelude catalogue service project image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Prelude Case Study | Shared Music Catalogue","url":"https://www.marsphobos.com/projects/prelude/","description":"How Prelude gives Resleeve and Score one cached, rate-limited catalogue for music metadata.","mainEntity":{"@type":"CreativeWork","name":"Prelude","creativeWorkStatus":"Production","image":"https://www.marsphobos.com/assets/projects/prelude.jpg"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.marsphobos.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://www.marsphobos.com/projects/"},{"@type":"ListItem","position":3,"name":"Prelude","item":"https://www.marsphobos.com/projects/prelude/"}]}</script>
 </head>
-<body id="top"><header class="site-header" id="header"><div class="container nav"><a href="/" class="brand">Morgan Bennett</a><nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/">Home</a><a href="/projects/" aria-current="page">Projects</a><a href="/services/">Services</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/#contact">Contact</a></nav><button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button></div></header>
-<main><article class="case"><div class="container page-head page-head--rule"><nav class="breadcrumbs reveal" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/projects/">Projects</a><span>/</span><span>Prelude</span></nav><span class="eyebrow reveal">Case study</span><h1 class="reveal">Prelude<span class="dot">.</span></h1><p class="reveal">The shared music catalogue behind my apps: a self-caching, rate-limited gateway to MusicBrainz built with FastAPI, Postgres, Redis and Celery.</p></div><div class="container case-hero"><img src="/assets/projects/prelude.jpg" alt="Screenshot representing the Prelude shared music catalogue service" width="1200" height="750" loading="eager"></div><div class="container case-grid"><div class="case-main"><h2>Project summary</h2><p>Prelude pulls the music metadata layer out of individual apps and turns it into one reusable service. Resleeve and future music projects can ask Prelude for albums, artists and songs instead of each app calling MusicBrainz directly.</p><h2>Problem being solved</h2><p>MusicBrainz has strict rate limits and a detailed data model. Multiple apps calling it independently would duplicate cache logic, repeat slow requests and risk throttling the entire stack from one public IP.</p><h2>Target users</h2><p>The direct users are my own backend applications. The indirect users are anyone using those apps, because they get faster album lookups and more reliable artwork without seeing the infrastructure doing the work.</p><h2>Architecture overview</h2><p>FastAPI exposes retrieval and search endpoints. PostgreSQL stores normalized music items plus raw JSON responses. Redis coordinates in-flight work and negative cache entries. Celery runs the single outbound request worker so all MusicBrainz traffic passes through one polite rate-limited queue.</p><h2>Important technical decisions</h2><p>Search stays authoritative and still asks MusicBrainz, while exact ID retrieval is cache-first. This keeps discovery accurate but makes repeated known lookups fast. Cloudflare Access protects the service so only my applications and authenticated operator sessions can use it.</p><h2>Difficult problems and solutions</h2><p>The biggest risk was duplicate misses. If many users request the same uncached album, Prelude uses an atomic Redis claim so only one job fetches it and the rest wait for the cached row. Missing IDs get a short negative cache so repeated bad requests fail quickly.</p><h2>Results and lessons learned</h2><p>Prelude gives the rest of the stack one dependable music catalogue. The main lesson was that a small internal service still needs product-level thinking: failure modes, timeouts, access control and observability matter even when there is no public UI.</p><h2>Related writing</h2><p><a href="/posts/building-prelude/">Building Prelude: a shared music catalogue for the whole stack</a>.</p></div><aside class="case-aside"><div class="case-facts"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>Celery</span><span>Cloudflare Access</span></div><a class="btn btn--accent" href="/posts/building-prelude/">Read the build log</a><a class="btn btn--lineInk" href="/projects/resleeve/">Related: Resleeve</a></aside></div></article></main>
-<footer><div class="container footer-grid"><span>&copy; <span id="year">2026</span> Morgan Bennett - mars_phobos</span><a href="#top">Back to top</a></div></footer><script src="/main.js"></script></body></html>
+<body id="top"><a class="skip-link" href="#main-content">Skip to content</a><header class="site-header" id="header">
+    <div class="container nav">
+        <a href="/" class="brand">Morgan Bennett</a>
+        <nav class="nav-links" id="navLinks" aria-label="Primary">
+            <a href="/">Home</a><a href="/projects/" aria-current="page">Projects</a><a href="/services/">Services</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/#contact">Contact</a>
+        </nav>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+</header>
+<main id="main-content" tabindex="-1"><article class="case">
+<div class="container page-head page-head--rule">
+    <nav aria-label="Breadcrumb" class="breadcrumbs"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/projects/">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Prelude</span></nav>
+    <span class="eyebrow">Technical case study</span>
+    <h1>Prelude<span class="dot">.</span></h1>
+    <p>The shared catalogue behind Resleeve and Score. One place to look up music metadata without making both apps repeat the same provider requests.</p>
+</div>
+<div class="container case-hero"><img src="/assets/projects/prelude.jpg" alt="Project image for the Prelude catalogue service" width="1200" height="750" decoding="async"></div>
+<div class="container case-grid">
+    <div class="case-main">
+        <h2>How the pieces fit</h2>
+        <ol class="catalogue-flow">
+            <li><strong>Resleeve and Score</strong> request search results and individual music items.</li>
+            <li><strong>Prelude</strong> checks Redis for recent searches and PostgreSQL for stored catalogue items.</li>
+            <li><strong>MusicBrainz</strong> answers cache misses within a shared request budget. Concurrent callers asking for the same unseen search share the work.</li>
+        </ol>
+        <h2>Why a shared service</h2>
+        <p>MusicBrainz limits how often clients can make requests. A single shared service can enforce that budget rather than leaving two separate apps to compete for it. Prelude caches empty search results too, and retries transient failures within a limit.</p>
+        <h2>What happens when the provider is slow</h2>
+        <p>Recent searches can use the cache without waiting on MusicBrainz. A fresh search may take longer. When too much uncached work arrives at once, Prelude can return a temporary busy response rather than continuously growing the queue. It reports cache hits, retries, rejections and request latency so the apps can be monitored.</p>
+        <h2>The original build</h2>
+        <p><a href="/posts/building-prelude/">Read the June 2026 Prelude build log</a> for the initial queue-based design. This case study describes the current repository, not live performance numbers.</p>
+    </div>
+    <aside class="case-aside" aria-label="Related projects">
+        <a class="btn btn--accent" href="/projects/#anthology">Explore Anthology</a>
+        <a class="btn btn--lineInk" href="/projects/score/">How Score uses Prelude</a>
+        <a class="btn btn--lineInk" href="/projects/resleeve/">How Resleeve uses Prelude</a>
+    </aside>
+</div>
+</article>
+</main>
+<footer><div class="container footer-grid"><span>© <span id="year">2026</span> Morgan Bennett</span><a href="#top">Back to top</a></div></footer>
+<script defer src="/main.js"></script>
+</body>
+</html>

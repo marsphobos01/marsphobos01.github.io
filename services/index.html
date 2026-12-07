@@ -45,6 +45,8 @@
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 
 <header class="site-header" id="header">
     <div class="container nav">
@@ -57,11 +59,11 @@
             <a href="/about/">About</a>
             <a href="/#contact">Contact</a>
         </nav>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
     <div class="container page-head page-head--rule">
         <span class="eyebrow reveal">Services &amp; Pricing</span>
         <h1 class="reveal">Get found.<br>Get booked<span class="dot">.</span></h1>

@@ -74,7 +74,7 @@
               "url": "https://www.marsphobos.com/projects/prelude/",
               "applicationCategory": "DeveloperApplication",
               "operatingSystem": "Web",
-              "description": "A self-caching, rate-limited MusicBrainz gateway built on FastAPI, Postgres, Redis and Celery - the shared music layer behind the rest of my apps.",
+              "description": "The shared catalogue behind Resleeve and Score. Prelude caches music lookups, combines identical requests and protects the upstream MusicBrainz request budget.",
               "author": { "@type": "Person", "name": "Morgan Bennett" }
             }
           },
@@ -85,8 +85,9 @@
               "name": "Score",
               "applicationCategory": "MultimediaApplication",
               "operatingSystem": "Web",
-              "creativeWorkStatus": "Planning",
-              "description": "Music ranking and scoring web app in the planning stage - currently being prototyped in Figma, planned around a PostgreSQL data model and the Spotify API.",
+              "creativeWorkStatus": "Beta",
+              "url": "https://www.marsphobos.com/projects/score/",
+              "description": "A Django beta for creating and sharing ranked lists of songs, albums and artists.",
               "author": { "@type": "Person", "name": "Morgan Bennett" }
             }
           },
@@ -113,6 +114,8 @@
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 
 <header class="site-header" id="header">
     <div class="container nav">
@@ -125,18 +128,31 @@
             <a href="/about/">About</a>
             <a href="/#contact">Contact</a>
         </nav>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
     <div class="container page-head page-head--rule">
         <span class="eyebrow reveal">Projects</span>
         <h1 class="reveal">Everything I've built<span class="dot">.</span></h1>
         <p class="reveal">Client work, web apps and developer tools - built end-to-end, from design through to deployment, and shipped to production. A selection of full-stack projects in Python, Rust, TypeScript and PHP.</p>
     </div>
 
-    <section class="section" style="padding-top: clamp(2.5rem, 6vh, 4rem);">
+    <section class="container anthology" id="anthology" aria-labelledby="anthology-title">
+        <div class="anthology-inner">
+            <h2 id="anthology-title">Anthology<span class="dot">.</span></h2>
+            <p>Two ways to make your music taste yours: turn an album into a wallpaper, or put your favourites in order.</p>
+            <div class="anthology-links">
+                <a class="btn btn--accent" href="https://resleeve.marsphobos.com/">Make a wallpaper with Resleeve</a>
+                <a class="btn btn--lineInk" href="/projects/score/">Explore Score (beta)</a>
+            </div>
+            <p><a class="proj-link" href="https://resleeve.marsphobos.com/gallery">See wallpapers made with Resleeve</a></p>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="more-projects">
+        <div class="container"><h2 class="project-list-title" id="more-projects">Project case studies</h2></div>
         <div class="container">
             <div class="cards">
 
@@ -152,7 +168,7 @@
                     <div class="proj-kicker">Proxmox - Docker - networking - Cloudflare</div>
                     <p class="proj-desc">The infrastructure behind my live projects: a self-managed Proxmox host running VMs and LXC containers, with my apps deployed as Dockerised services. VLAN-segmented networking and firewall rules keep things isolated; DNS and public access are handled through Cloudflare (Zero Trust), with Tailscale for secure remote administration. This is where I apply what I study - TCP/IP, network security and CCNA 1 - hands-on.</p>
                     <div class="proj-tech"><span>Proxmox</span><span>Docker</span><span>Linux</span><span>VLANs</span><span>Cloudflare</span><span>Tailscale</span></div>
-                    <div class="proj-links"><a class="proj-link" href="/projects/homelab/">Read case study</a></div>
+                    <div class="proj-links"><a class="proj-link" href="/projects/homelab/">Read the homelab case study</a></div>
                 </article>
 
                 <article class="card reveal">
@@ -167,7 +183,7 @@
                     <div class="proj-kicker">Responsive business website - UK client</div>
                     <p class="proj-desc">A responsive marketing site for a UK water-pump supplier - a conversion-focused hero, a six-category product catalogue and an integrated enquiry form, all matched to the client's brand and shipped to production.</p>
                     <div class="proj-tech"><span>JavaScript</span><span>HTML / CSS</span><span>Responsive</span></div>
-                    <div class="proj-links"><a class="proj-link" href="/projects/bespoke-water-solutions/">Read case study</a><a class="proj-link" href="https://bespokewatersolutions.co.uk" target="_blank" rel="noopener noreferrer">Visit site</a></div>
+                    <div class="proj-links"><a class="proj-link" href="/projects/bespoke-water-solutions/">Read the Bespoke Water Solutions case study</a><a class="proj-link" href="https://bespokewatersolutions.co.uk" target="_blank" rel="noopener noreferrer">Visit Bespoke Water Solutions</a></div>
                 </article>
 
                 <article class="card reveal">
@@ -182,7 +198,7 @@
                     <div class="proj-kicker">Release-to-wallpaper generator - V2.0</div>
                     <p class="proj-desc">A Python web app that turns any release - album, EP, or single - into a poster-style wallpaper. A multi-step wizard walks you through picking a theme, background style, and effects; Pillow renders it server-side at wallpaper resolution with layout, palette and typography all adapted to the release. Built entirely without frameworks - custom CSS, custom rendering engine, three layout templates each with desktop and mobile variants.</p>
                     <div class="proj-tech"><span>Python</span><span>Flask</span><span>Pillow</span><span>MusicBrainz</span><span>HTML / CSS</span></div>
-                    <div class="proj-links"><a class="proj-link" href="/projects/resleeve/">Read case study</a><a class="proj-link" href="https://resleeve.marsphobos.com" target="_blank" rel="noopener noreferrer">Visit site</a></div>
+                    <div class="proj-links"><a class="proj-link" href="/projects/resleeve/">Read the Resleeve case study</a><a class="proj-link" href="https://resleeve.marsphobos.com" target="_blank" rel="noopener noreferrer">Make a wallpaper with Resleeve</a></div>
                 </article>
 
                 <article class="card reveal">
@@ -195,23 +211,24 @@
                     </figure>
                     <h3 class="proj-title">Prelude</h3>
                     <div class="proj-kicker">Self-caching music API - FastAPI</div>
-                    <p class="proj-desc">The music layer the rest of my stack runs on - a self-caching, rate-limited gateway to MusicBrainz built on FastAPI. Every album, artist and song the other apps need is fetched once, cached in Postgres and served instantly. A Redis-backed Celery worker funnels all outbound requests through a single rate-limited connection, with de-duplication and a negative cache on top, and the whole service sits behind Cloudflare Access so only my own apps can reach it.</p>
-                    <div class="proj-tech"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>Celery</span></div>
-                    <div class="proj-links"><a class="proj-link" href="/projects/prelude/">Read case study</a><a class="proj-link" href="/posts/building-prelude/">Read the build log</a></div>
+                    <p class="proj-desc">The shared catalogue behind Resleeve and Score. Prelude caches music lookups, combines identical requests and protects the upstream MusicBrainz request budget.</p>
+                    <div class="proj-tech"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span></div>
+                    <div class="proj-links"><a class="proj-link" href="/projects/prelude/">Read the Prelude case study</a><a class="proj-link" href="/posts/building-prelude/">Read the build log</a></div>
                 </article>
 
                 <article class="card reveal">
                     <figure class="proj-media">
                         <div class="plate shot" style="background-image:url('/assets/projects/score.jpg')">
-                            <div class="plate-top"><span>Web app - 2025</span><span class="stage plan">Planning</span></div>
+                            <div class="plate-top"><span>Web app</span><span class="stage dev">Beta</span></div>
                             <div class="plate-word">Score</div>
                             <div class="plate-url">Music ranking &amp; scoring</div>
                         </div>
                     </figure>
                     <h3 class="proj-title">Score</h3>
-                    <div class="proj-kicker">Music ranking &amp; scoring app - In design</div>
-                    <p class="proj-desc">A web app for ranking and scoring your favourite music - build ranked lists from your Spotify library, compare albums and tracks, and keep a personal record of what you actually rate. Currently being prototyped in Figma, with the build planned around a PostgreSQL data model and the Spotify API.</p>
-                    <div class="proj-tech"><span>Figma</span><span>Python</span><span>Flask</span><span>PostgreSQL</span><span>Spotify API</span></div>
+                    <div class="proj-kicker">Rank songs, albums and artists</div>
+                    <p class="proj-desc">Build a ranked list from a shared music catalogue, save it as a draft and publish it when you’re ready. Score is a deployed Django beta, not a finished release.</p>
+                    <div class="proj-tech"><span>Python</span><span>Django</span><span>PostgreSQL</span><span>Prelude</span></div>
+                    <div class="proj-links"><a class="proj-link" href="/projects/score/">Read the Score case study</a></div>
                 </article>
 
                 <article class="card reveal">
@@ -226,7 +243,7 @@
                     <div class="proj-kicker">Minecraft mod manager - Rust</div>
                     <p class="proj-desc">A Rust desktop app for identifying and managing Minecraft mods through community-driven classification - sorting client and server mods so administrators and players can keep a modpack clean and organised.</p>
                     <div class="proj-tech"><span>Rust</span><span>GUI</span><span>Systems</span></div>
-                    <div class="proj-links"><a class="proj-link" href="/projects/lodestone/">Read case study</a><a class="proj-link" href="https://github.com/marsphobos01/lodestone" target="_blank" rel="noopener noreferrer">View on GitHub</a></div>
+                    <div class="proj-links"><a class="proj-link" href="/projects/lodestone/">Read the Lodestone case study</a><a class="proj-link" href="https://github.com/marsphobos01/lodestone" target="_blank" rel="noopener noreferrer">View on GitHub</a></div>
                 </article>
 
             </div>
@@ -241,7 +258,7 @@
             <a class="contact-email reveal" href="mailto:dev@marsphobos.com">dev@marsphobos.com</a>
             <div class="contact-foot reveal">
                 <div class="socials">
-                    <a href="https://github.com/m4r5-ph0b05" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://github.com/marsphobos01" target="_blank" rel="noopener noreferrer">GitHub</a>
                     <a href="https://www.linkedin.com/in/morgan-bennett-817800295/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a href="https://x.com/mars_ph0b05" target="_blank" rel="noopener noreferrer">X</a>
                     <a href="https://www.instagram.com/m_4rs_/" target="_blank" rel="noopener noreferrer">Instagram</a>

@@ -55,7 +55,7 @@
       },
       "email": "mailto:dev@marsphobos.com",
       "sameAs": [
-        "https://github.com/m4r5-ph0b05",
+        "https://github.com/marsphobos01",
         "https://www.linkedin.com/in/morgan-bennett-817800295/",
         "https://x.com/mars_ph0b05",
         "https://www.instagram.com/m_4rs_/"
@@ -76,7 +76,7 @@
         "image": "https://www.marsphobos.com/assets/portrait.jpg",
         "jobTitle": ["Full-Stack Developer", "Networks & Cybersecurity Student"],
         "sameAs": [
-          "https://github.com/m4r5-ph0b05",
+          "https://github.com/marsphobos01",
           "https://www.linkedin.com/in/morgan-bennett-817800295/",
           "https://x.com/mars_ph0b05",
           "https://www.instagram.com/m_4rs_/"
@@ -97,6 +97,8 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 
 <header class="site-header" id="header">
     <div class="container nav">
@@ -109,11 +111,12 @@
             <a href="/about/">About</a>
             <a href="#contact">Contact</a>
         </nav>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
 </header>
 
 <!-- ===== HERO ===== -->
+<main id="main-content" tabindex="-1">
 <section class="hero">
     <div class="container hero-grid">
         <div class="hero-copy">
@@ -122,23 +125,22 @@
             <p class="hero-statement">Full-stack developer and Networks &amp; Cybersecurity student at Northumbria University. I <b>build web apps and software tools</b> - and <b>run the infrastructure they live on</b>, self-hosting on a Proxmox/Docker homelab with segmented networking. Available for <b>placement, graduate and freelance</b> roles.</p>
             <div class="hero-actions">
                 <a class="btn btn--accent" href="/projects/">View my work</a>
+                <a class="btn btn--lineInk" href="/projects/#anthology">Explore Anthology</a>
                 <a class="btn btn--lineInk" href="Morgan-Bennett-CV.pdf" download>Download CV</a>
                 <a class="btn btn--lineInk" href="#contact">Get in touch</a>
             </div>
         </div>
-        <div class="hero-visual"><canvas id="gem"></canvas></div>
+        <div class="hero-visual" aria-hidden="true"><img src="/assets/mars-orbit.svg" width="560" height="450" alt=""></div>
     </div>
     <div class="ticker" aria-hidden="true">
         <div class="ticker-window">
             <div class="ticker-track">
-                <span>Python</span><span>Rust</span><span>TypeScript</span><span>Flask</span><span>PostgreSQL</span><span>REST APIs</span><span>Linux</span><span>Networking</span><span>Cybersecurity</span><span>Proxmox</span><span>Docker</span><span>TCP/IP</span><span>VLANs</span><span>Cloudflare</span><span>Tailscale</span><span>CCNA</span><span>Git</span><span>Figma</span>
                 <span>Python</span><span>Rust</span><span>TypeScript</span><span>Flask</span><span>PostgreSQL</span><span>REST APIs</span><span>Linux</span><span>Networking</span><span>Cybersecurity</span><span>Proxmox</span><span>Docker</span><span>TCP/IP</span><span>VLANs</span><span>Cloudflare</span><span>Tailscale</span><span>CCNA</span><span>Git</span><span>Figma</span>
             </div>
         </div>
     </div>
 </section>
 
-<main>
     <!-- ===== WORK ===== -->
     <section class="section" id="work">
         <div class="container">
@@ -161,7 +163,7 @@
                         <div class="proj-kicker">Responsive business website</div>
                         <p class="proj-desc">End-to-end design and build for a UK water-pump supplier - visual design, a six-category product catalogue, a PHP-backed enquiry form and a fully responsive layout, shipped to production. Built in HTML, CSS, JavaScript and PHP with no frameworks.</p>
                         <div class="proj-tech"><span>JavaScript</span><span>HTML / CSS</span><span>Responsive</span></div>
-                        <div class="proj-links"><a class="proj-link" href="/projects/bespoke-water-solutions/">Read case study</a><a class="proj-link" href="https://bespokewatersolutions.co.uk" target="_blank" rel="noopener noreferrer">Visit site</a></div>
+                        <div class="proj-links"><a class="proj-link" href="/projects/bespoke-water-solutions/">Read the Bespoke Water Solutions case study</a><a class="proj-link" href="https://bespokewatersolutions.co.uk" target="_blank" rel="noopener noreferrer">Visit Bespoke Water Solutions</a></div>
                     </div>
                 </article>
 
@@ -179,7 +181,7 @@
                         <div class="proj-kicker">Release-to-wallpaper generator - V2.0</div>
                         <p class="proj-desc">A Python web app that turns any release - album, EP, or single - into a poster-style wallpaper, with artwork, tracklist and runtime composed server-side with Pillow at full resolution. Built without front-end frameworks in pure HTML and CSS; live and in active use.</p>
                         <div class="proj-tech"><span>Python</span><span>Flask</span><span>Pillow</span><span>MusicBrainz</span><span>HTML / CSS</span></div>
-                        <div class="proj-links"><a class="proj-link" href="/projects/resleeve/">Read case study</a><a class="proj-link" href="https://resleeve.marsphobos.com" target="_blank" rel="noopener noreferrer">Visit site</a></div>
+                        <div class="proj-links"><a class="proj-link" href="/projects/resleeve/">Read the Resleeve case study</a><a class="proj-link" href="https://resleeve.marsphobos.com" target="_blank" rel="noopener noreferrer">Make a wallpaper with Resleeve</a></div>
                     </div>
                 </article>
 
@@ -195,9 +197,9 @@
                         <span class="proj-no">03</span>
                         <h3 class="proj-title">Prelude</h3>
                         <div class="proj-kicker">Self-caching music API - FastAPI</div>
-                        <p class="proj-desc">The music layer the rest of my stack runs on - a self-caching, rate-limited gateway to MusicBrainz built on FastAPI. Albums, artists and songs are fetched once, cached in Postgres and served instantly, with a Redis-backed Celery worker funnelling every outbound request through a single rate-limited connection.</p>
+                        <p class="proj-desc">The shared catalogue behind Resleeve and Score. Prelude caches music lookups, combines identical requests and protects the upstream MusicBrainz request budget.</p>
                         <div class="proj-tech"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>Celery</span></div>
-                        <div class="proj-links"><a class="proj-link" href="/projects/prelude/">Read case study</a><a class="proj-link" href="/posts/building-prelude/">Read the build log</a></div>
+                        <div class="proj-links"><a class="proj-link" href="/projects/prelude/">Read the Prelude case study</a><a class="proj-link" href="/posts/building-prelude/">Read the build log</a></div>
                     </div>
                 </article>
             </div>
@@ -237,7 +239,7 @@
             <a class="contact-email reveal" href="mailto:dev@marsphobos.com">dev@marsphobos.com</a>
             <div class="contact-foot reveal">
                 <div class="socials">
-                    <a href="https://github.com/m4r5-ph0b05" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://github.com/marsphobos01" target="_blank" rel="noopener noreferrer">GitHub</a>
                     <a href="https://www.linkedin.com/in/morgan-bennett-817800295/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a href="https://x.com/mars_ph0b05" target="_blank" rel="noopener noreferrer">X</a>
                     <a href="https://www.instagram.com/m_4rs_/" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -255,213 +257,6 @@
     </div>
 </footer>
 
-<script src="main.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-    // ===== Hero 3D - Mars system =====
-    (function () {
-        var canvas = document.getElementById("gem");
-        if (!canvas || typeof THREE === "undefined") { if (canvas) canvas.style.display = "none"; return; }
-
-        var renderer;
-        try { renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true }); }
-        catch (e) { canvas.style.display = "none"; return; }
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-        var scene  = new THREE.Scene();
-        var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
-        camera.position.z = 13;
-
-        // Environment map - same warm/cool gradient as original gem
-        var envCanvas = document.createElement("canvas");
-        envCanvas.width = 64; envCanvas.height = 256;
-        var eg = envCanvas.getContext("2d");
-        var grad = eg.createLinearGradient(0, 0, 0, 256);
-        grad.addColorStop(0.00, "#f3b88e");
-        grad.addColorStop(0.34, "#7a3a22");
-        grad.addColorStop(0.62, "#10141c");
-        grad.addColorStop(1.00, "#4a7ec0");
-        eg.fillStyle = grad; eg.fillRect(0, 0, 64, 256);
-        var erg = eg.createRadialGradient(32, 52, 2, 32, 52, 48);
-        erg.addColorStop(0, "rgba(255,240,222,0.7)"); erg.addColorStop(1, "rgba(255,240,222,0)");
-        eg.fillStyle = erg; eg.fillRect(0, 0, 64, 256);
-        var envTex = new THREE.CanvasTexture(envCanvas);
-        envTex.mapping = THREE.EquirectangularReflectionMapping;
-        scene.environment = envTex;
-
-        // System group - intro scale + mouse parallax (same as original)
-        var system = new THREE.Group();
-        scene.add(system);
-        var marsTilt = new THREE.Group();
-        marsTilt.rotation.z = 0.44; // ~25 degrees axial tilt, same as real Mars
-        system.add(marsTilt);
-        var spin = new THREE.Group();
-        marsTilt.add(spin);
-
-        // Stars
-        var starCount = 300;
-        var starPos = new Float32Array(starCount * 3);
-        for (var si = 0; si < starCount; si++) {
-            var sa = Math.random() * Math.PI * 2;
-            var sb = Math.acos(2 * Math.random() - 1);
-            var sr = 65 + Math.random() * 35;
-            starPos[si*3]   = sr * Math.sin(sb) * Math.cos(sa);
-            starPos[si*3+1] = sr * Math.sin(sb) * Math.sin(sa);
-            starPos[si*3+2] = sr * Math.cos(sb);
-        }
-        var starGeo = new THREE.BufferGeometry();
-        starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
-        system.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.22, transparent: true, opacity: 0.5 })));
-
-        // Mars - faceted icosahedron, flat shading picks up env reflections same as gem
-        var MARS_R = 1.8;
-        var marsMesh = new THREE.Mesh(
-            new THREE.IcosahedronGeometry(MARS_R, 3),
-            new THREE.MeshStandardMaterial({ color: 0xc05020, metalness: 0.35, roughness: 0.5, flatShading: true, envMapIntensity: 1.4 })
-        );
-        spin.add(marsMesh);
-
-        // Atmospheric haze - subtle outer glow (BackSide renders inner faces, seen from outside as a halo)
-        spin.add(new THREE.Mesh(
-            new THREE.SphereGeometry(MARS_R * 1.07, 20, 20),
-            new THREE.MeshStandardMaterial({ color: 0xd06030, transparent: true, opacity: 0.07, side: THREE.BackSide })
-        ));
-
-        // Mars hit sphere - on system (not spin) so it stays centered regardless of Mars's rotation
-        var bldgHit = new THREE.Mesh(new THREE.SphereGeometry(MARS_R * 1.05, 12, 12), new THREE.MeshBasicMaterial({ visible: false }));
-        system.add(bldgHit);
-
-        // Orbit ring - drawn in XY plane so it always faces the camera and never disappears
-        function orbitRing(r, col) {
-            var pts = [];
-            for (var oi = 0; oi <= 80; oi++) {
-                var oa = (oi / 80) * Math.PI * 2;
-                pts.push(new THREE.Vector3(Math.cos(oa) * r, Math.sin(oa) * r, 0));
-            }
-            return new THREE.Line(
-                new THREE.BufferGeometry().setFromPoints(pts),
-                new THREE.LineBasicMaterial({ color: 0x2a1810, transparent: true, opacity: 0.25, depthWrite: false })
-            );
-        }
-
-        // Moon helper - same flat-shaded icosahedra as Mars, just smaller & greyer
-        function makeMoon(radius, color, emissive, emissiveIntensity, orbitR, incl, phase) {
-            var og = new THREE.Group();
-            og.rotation.x = incl;
-            og.rotation.z = phase;
-            system.add(og);
-            var m = new THREE.Mesh(
-                new THREE.IcosahedronGeometry(radius, 1),
-                new THREE.MeshStandardMaterial({
-                    color: color, emissive: emissive, emissiveIntensity: emissiveIntensity,
-                    metalness: 0.45, roughness: 0.55, flatShading: true, envMapIntensity: 1.4
-                })
-            );
-            m.position.x = orbitR;
-            og.add(m);
-            og.add(orbitRing(orbitR, color));
-            var mHit = new THREE.Mesh(new THREE.SphereGeometry(radius * 2.2, 6, 6), new THREE.MeshBasicMaterial({ visible: false }));
-            mHit.position.x = orbitR;
-            og.add(mHit);
-            return { orbitGrp: og, mesh: m, hit: mHit };
-        }
-
-        // Phobos - larger, close, fast. Deimos - smaller, far, slow.
-        var phobos = makeMoon(0.42, 0x8a7060, 0x3a2010, 0.15, 2.9, 0.02, 0);
-        var deimos = makeMoon(0.28, 0x9a8878, 0x3a2818, 0.10, 4.2, 0.05, 1.8);
-
-        // Lights - same dramatic warm/cool contrast as original gem
-        scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-        var lA = new THREE.PointLight(0xc0603a, 2.7, 0); lA.position.set(3.6, 2.2, 3);  scene.add(lA);
-        var lB = new THREE.PointLight(0x4a7ec0, 2.5, 0); lB.position.set(-3.6, -1.6, 2.6); scene.add(lB);
-        var lC = new THREE.PointLight(0xffffff, 1.3, 0); lC.position.set(0, 3.6, -2);   scene.add(lC);
-
-        // Tooltip
-        var tip = document.createElement("div");
-        tip.style.cssText = "position:fixed;background:rgba(20,24,32,.88);color:#f0ebe8;padding:4px 10px;border-radius:6px;font-size:12px;font-family:Syne,sans-serif;font-weight:600;letter-spacing:.06em;pointer-events:none;opacity:0;transition:opacity 140ms;white-space:nowrap;transform:translate(-50%,-130%);z-index:200";
-        document.body.appendChild(tip);
-
-        // Clickables
-        var CLICKABLES = [
-            { mesh: bldgHit,      label: "About - Mars",      fn: function() { var el = document.getElementById("about"); if (el) el.scrollIntoView({ behavior: "smooth" }); } },
-            { mesh: phobos.hit,   label: "Projects - Phobos", fn: function() { window.location.href = "/projects"; } },
-            { mesh: deimos.hit,   label: "Blog - Deimos",    fn: function() { window.location.href = "/blog"; } }
-        ];
-        var hitMeshes = [];
-        for (var hi = 0; hi < CLICKABLES.length; hi++) { hitMeshes.push(CLICKABLES[hi].mesh); }
-
-        var rc = new THREE.Raycaster();
-        var mouse2 = new THREE.Vector2(-9, -9);
-        var hoveredItem = null;
-
-        function pickAt(e) {
-            var rect = canvas.getBoundingClientRect();
-            mouse2.x =  ((e.clientX - rect.left) / rect.width)  * 2 - 1;
-            mouse2.y = -((e.clientY - rect.top)  / rect.height) * 2 + 1;
-            rc.setFromCamera(mouse2, camera);
-            var hits = rc.intersectObjects(hitMeshes);
-            if (!hits.length) return null;
-            for (var k = 0; k < CLICKABLES.length; k++) { if (CLICKABLES[k].mesh === hits[0].object) return CLICKABLES[k]; }
-            return null;
-        }
-
-        canvas.addEventListener("mousemove", function(e) {
-            var hit = pickAt(e);
-            hoveredItem = hit;
-            canvas.style.cursor = hit ? "pointer" : "grab";
-            if (hit) {
-                tip.textContent = hit.label; tip.style.left = e.clientX + "px"; tip.style.top = e.clientY + "px"; tip.style.opacity = "1";
-            } else { tip.style.opacity = "0"; }
-        });
-        canvas.addEventListener("mouseleave", function() {
-            hoveredItem = null;
-            canvas.style.cursor = "grab";
-            tip.style.opacity = "0";
-        });
-        canvas.addEventListener("click", function(e) { var h = pickAt(e); if (h) h.fn(); });
-
-        // Resize
-        function resize() {
-            var r = canvas.getBoundingClientRect();
-            var w = Math.max(1, r.width), h = Math.max(1, r.height);
-            renderer.setSize(w, h, false);
-            camera.aspect = w / h;
-            camera.updateProjectionMatrix();
-        }
-        window.addEventListener("resize", resize);
-        resize();
-
-        // Animation - same structure as original gem
-        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        var clock = new THREE.Clock();
-        var intro = 0, elapsed = 0, rotMult = 1.0;
-
-        (function tick() {
-            requestAnimationFrame(tick);
-            var dt = Math.min(clock.getDelta(), 0.05);
-            elapsed += dt;
-            intro = Math.min(intro + dt / 1.4, 1);
-            var ease = 1 - Math.pow(1 - intro, 3);
-            system.scale.setScalar(ease);
-
-            // Smoothly pause rotation when hovering a clickable, resume when not
-            rotMult += ((hoveredItem ? 0.0 : 1.0) - rotMult) * 0.1;
-
-            if (!reduce) {
-                var r = rotMult * dt;
-                spin.rotation.y   += r * 0.3 + (1 - ease) * dt * 4;
-                phobos.orbitGrp.rotation.z += r * 1.1;
-                phobos.mesh.rotation.y += r * 0.5;
-                phobos.mesh.rotation.x += r * 0.2;
-                deimos.orbitGrp.rotation.z += r * 0.35;
-                deimos.mesh.rotation.y -= r * 0.3;
-                deimos.mesh.rotation.z += r * 0.12;
-                system.position.y = Math.sin(elapsed * 0.8) * 0.06;
-            }
-            renderer.render(scene, camera);
-        })();
-    })();
-</script>
+<script src="/main.js" defer></script>
 </body>
 </html>

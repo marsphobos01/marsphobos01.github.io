@@ -55,16 +55,18 @@
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 <header class="site-header" id="header">
     <div class="container nav">
         <a href="/" class="brand">Morgan Bennett</a>
         <nav class="nav-links" id="navLinks" aria-label="Primary">
             <a href="/">Home</a><a href="/projects/" aria-current="page">Projects</a><a href="/services/">Services</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/#contact">Contact</a>
         </nav>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
 </header>
-<main>
+<main id="main-content" tabindex="-1">
     <article class="case">
         <div class="container page-head page-head--rule">
             <nav class="breadcrumbs reveal" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/projects/">Projects</a><span>/</span><span>Resleeve</span></nav>
@@ -84,7 +86,7 @@
                 <h2>Target users</h2>
                 <p>The primary users are music fans, playlist curators and people who want personal desktop or mobile backgrounds based on specific releases. The interface is built for non-technical users: search, select, style, preview and download.</p>
                 <h2>Architecture overview</h2>
-                <p>The Flask backend handles search and rendering. Music metadata comes from MusicBrainz and cover art is retrieved through the Cover Art Archive. Pillow composes the output image on the server, applying adaptive layout rules for albums, EPs and singles. The frontend is a vanilla HTML, CSS and JavaScript wizard with no framework dependency.</p>
+                <p>The Flask backend handles search and rendering. Music metadata comes through the shared Prelude service, backed by MusicBrainz. Cover art comes from the Cover Art Archive. Pillow composes the output image on the server, applying adaptive layout rules for albums, EPs and singles. The frontend is a vanilla HTML, CSS and JavaScript wizard with no framework dependency.</p>
                 <h2>Important technical decisions</h2>
                 <p>I kept rendering server-side because it gives predictable typography, image quality and export dimensions. I avoided a frontend framework to keep the interface fast and controlled. Layout templates are separate render paths so each design can make its own spatial decisions instead of forcing every output through one generic engine.</p>
                 <h2>Difficult problems and solutions</h2>
@@ -96,8 +98,9 @@
             </div>
             <aside class="case-aside">
                 <div class="case-facts"><span>Python</span><span>Flask</span><span>Pillow</span><span>MusicBrainz</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-                <a class="btn btn--accent" href="https://resleeve.marsphobos.com" target="_blank" rel="noopener noreferrer">Open live project</a>
-                <a class="btn btn--lineInk" href="/projects/prelude/">Related: Prelude</a>
+                <a class="btn btn--accent" href="https://resleeve.marsphobos.com" target="_blank" rel="noopener noreferrer">Make a wallpaper with Resleeve</a>
+                <a class="btn btn--lineInk" href="/projects/prelude/">How Prelude provides the catalogue</a>
+                <a class="btn btn--lineInk" href="/projects/#anthology">Explore the Anthology apps</a>
             </aside>
         </div>
     </article>
