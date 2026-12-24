@@ -90,3 +90,53 @@
         if (Object.prototype.hasOwnProperty.call(products, url.hostname)) track("product_link_clicked", { product: products[url.hostname] });
     });
 })();
+
+// Motion is decorative only. Controls and content remain available without scripts or animation.
+(function () {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const nav = document.querySelector(".nav-links");
+    if (nav) {
+        const links = [...nav.querySelectorAll("a")];
+        let active = links.find(a => a.getAttribute("aria-current") === "page") || links[0];
+        const indicator = document.createElement("span");
+        indicator.className = "nav-orbit-indicator";
+        indicator.setAttribute("aria-hidden", "true");
+        nav.prepend(indicator);
+        function position(target) {
+            if (!target || window.innerWidth <= 680) { nav.classList.remove("nav-dynamic"); return; }
+            const b=target.getBoundingClientRect(), n=nav.getBoundingClientRect();
+            indicator.style.width=b.width+"px";
+            indicator.style.height=b.height+"px";
+            indicator.style.transform="translate("+(b.left-n.left-nav.clientLeft)+"px,"+(b.top-n.top-nav.clientTop)+"px)";
+            links.forEach(a=>a.classList.toggle("nav-pill-target",a===target));
+            nav.classList.add("nav-dynamic");
+        }
+        links.forEach(a=>{a.addEventListener("pointerenter",()=>position(a));a.addEventListener("focus",()=>position(a));});
+        nav.addEventListener("pointerleave",()=>position(active));
+        nav.addEventListener("focusout",e=>{if(!nav.contains(e.relatedTarget))position(active);});
+        window.addEventListener("resize",()=>position(active),{passive:true});
+        if(document.fonts?.ready)document.fonts.ready.then(()=>position(active));
+        position(active);
+        requestAnimationFrame(()=>indicator.classList.add("ready"));
+    }
+    const selector=".section-head,.feature-project,.project-gallery-card,.client-work,.portrait-panel,.personal-copy,.notes-list>a,.contact-shell,.page-head,.anthology-atlas,.project-toolbar,.cards>.card,.profile-card,.story-intro,.profile-achievements,.specialism,.practice-card,.case-hero,.case-main h2,.case-inline-image,.article-path,.case-aside,.pricing-card,.pricing-extras,.article-inner>.meta,.article-inner>h1,.article-body h2,.post-row";
+    const elements=[...document.querySelectorAll(selector)].filter(el=>!el.closest(".hero-shell"));
+    let observer;
+    function show(el){el.classList.remove("motion-waiting");el.classList.add("motion-enter");}
+    function reset() {
+        observer?.disconnect();
+        elements.forEach(el=>el.classList.remove("motion-waiting","motion-enter"));
+        if(reduced.matches||!("IntersectionObserver" in window))return;
+        observer=new IntersectionObserver(entries=>{
+            for(const e of entries)if(e.isIntersecting){show(e.target);observer.unobserve(e.target);}
+        },{threshold:0.025,rootMargin:"0px 0px -5% 0px"});
+        elements.forEach((el,i)=>{
+            if(el.getBoundingClientRect().top>innerHeight)el.classList.add("motion-waiting");
+            el.style.setProperty("--motion-delay",Math.min(90,(i%3)*30)+"ms");
+            observer.observe(el);
+        });
+    }
+    document.addEventListener("focusin",e=>{const el=e.target.closest(".motion-waiting");if(el)show(el);});
+    reduced.addEventListener("change",reset);
+    reset();
+})();
