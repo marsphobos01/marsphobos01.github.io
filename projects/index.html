@@ -6,7 +6,7 @@
 <title>Projects - Morgan Bennett | Full-Stack Developer &amp; Homelab</title>
     <meta name="description" content="Projects by Morgan Bennett - production web apps, client websites and developer tools in Python, Rust, TypeScript and PHP, plus a self-hosted Proxmox/Docker homelab with segmented networking, firewalls, Cloudflare (DNS, Zero Trust) and Tailscale.">
     <meta name="author" content="Morgan Bennett">
-    <meta name="theme-color" content="#f0ebe8">
+    <meta name="theme-color" content="#141c24">
     <link rel="canonical" href="https://www.marsphobos.com/projects/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
@@ -107,11 +107,8 @@
       }
     }
     </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/atlas.css">
 </head>
 <body id="top">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -134,47 +131,48 @@
 
 <main id="main-content" tabindex="-1">
     <div class="container page-head page-head--rule">
-        <span class="eyebrow reveal">Projects</span>
+
         <h1 class="reveal">Everything I've built<span class="dot">.</span></h1>
         <p class="reveal">Client work, web apps and developer tools - built end-to-end, from design through to deployment, and shipped to production. A selection of full-stack projects in Python, Rust, TypeScript and PHP.</p>
     </div>
 
     <section class="container anthology" id="anthology" aria-labelledby="anthology-title">
-        <div class="anthology-inner">
-            <h2 id="anthology-title">Anthology<span class="dot">.</span></h2>
+        <div class="anthology-inner anthology-atlas">
+            <div class="anthology-copy"><h2 id="anthology-title">Anthology<span class="dot">.</span></h2>
             <p>Two ways to make your music taste yours: turn an album into a wallpaper, or put your favourites in order.</p>
             <div class="anthology-links">
                 <a class="btn btn--accent" href="https://resleeve.marsphobos.com/">Make a wallpaper with Resleeve</a>
                 <a class="btn btn--lineInk" href="/projects/score/">Explore Score (beta)</a>
             </div>
-            <p><a class="proj-link" href="https://resleeve.marsphobos.com/gallery">See wallpapers made with Resleeve</a></p>
+            <p><a class="proj-link" href="https://resleeve.marsphobos.com/gallery">See wallpapers made with Resleeve</a></p></div>
+            <div class="anthology-art"><a href="/projects/resleeve/" aria-label="Resleeve case study"><img src="/assets/projects/resleeve.jpg" alt="Resleeve" loading="lazy"><span><strong>Resleeve</strong><small>Make it personal</small></span></a><a href="/projects/score/" aria-label="Score case study"><img src="/assets/projects/score.jpg" alt="Score" loading="lazy"><span><strong>Score</strong><small>Find your favourites · beta</small></span></a></div>
         </div>
     </section>
 
     <section class="section" aria-labelledby="more-projects">
-        <div class="container"><h2 class="project-list-title" id="more-projects">Project case studies</h2></div>
+        <div class="container project-toolbar"><h2 class="project-list-title" id="more-projects">Project case studies</h2><div class="project-filters" hidden aria-label="Filter projects"><button type="button" data-project-filter="all" aria-pressed="true">All</button><button type="button" data-project-filter="infra" aria-pressed="false">Infrastructure</button><button type="button" data-project-filter="product" aria-pressed="false">Products</button><button type="button" data-project-filter="client" aria-pressed="false">Client work</button><button type="button" data-project-filter="tools" aria-pressed="false">Tools</button></div><div class="project-count" aria-live="polite"></div></div>
         <div class="container">
             <div class="cards">
 
-                <article class="card reveal">
+                <article class="card reveal" data-project-kind="infra">
                     <figure class="proj-media">
-                        <div class="plate shot" style="background-image:url('/assets/projects/proxmox.jpg')">
-                            <div class="plate-top"><span>Infrastructure - Ongoing</span><span class="stage prod">Production</span></div>
+                        <div class="plate shot" style="background-image:url('/assets/projects/deimos-preview.webp')">
+
                             <div class="plate-word">Homelab</div>
                             <div class="plate-url">Proxmox - Docker - networking</div>
                         </div>
                     </figure>
-                    <h3 class="proj-title">Personal Homelab &amp; Self-Hosted Infrastructure</h3>
+                    <h3 class="proj-title">Deimos OS &amp; Personal Homelab</h3>
                     <div class="proj-kicker">Proxmox - Docker - networking - Cloudflare</div>
                     <p class="proj-desc">The infrastructure behind my live projects: a self-managed Proxmox host running VMs and LXC containers, with my apps deployed as Dockerised services. VLAN-segmented networking and firewall rules keep things isolated; DNS and public access are handled through Cloudflare (Zero Trust), with Tailscale for secure remote administration. This is where I apply what I study - TCP/IP, network security and CCNA 1 - hands-on.</p>
                     <div class="proj-tech"><span>Proxmox</span><span>Docker</span><span>Linux</span><span>VLANs</span><span>Cloudflare</span><span>Tailscale</span></div>
                     <div class="proj-links"><a class="proj-link" href="/projects/homelab/">Read the homelab case study</a></div>
                 </article>
 
-                <article class="card reveal">
+                <article class="card reveal" data-project-kind="client">
                     <figure class="proj-media">
                         <div class="plate shot" style="background-image:url('/assets/projects/bespoke.jpg')">
-                            <div class="plate-top"><span>Client - 2025</span><span class="stage prod">Production</span></div>
+
                             <div class="plate-word">Bespoke<br>Water&nbsp;Solutions</div>
                             <div class="plate-url">bespokewatersolutions.co.uk</div>
                         </div>
@@ -186,10 +184,10 @@
                     <div class="proj-links"><a class="proj-link" href="/projects/bespoke-water-solutions/">Read the Bespoke Water Solutions case study</a><a class="proj-link" href="https://bespokewatersolutions.co.uk" target="_blank" rel="noopener noreferrer">Visit Bespoke Water Solutions</a></div>
                 </article>
 
-                <article class="card reveal">
+                <article class="card reveal" data-project-kind="product">
                     <figure class="proj-media">
                         <div class="plate shot" style="background-image:url('/assets/projects/resleeve.jpg')">
-                            <div class="plate-top"><span>Web app - 2025</span><span class="stage prod">Production</span></div>
+
                             <div class="plate-word">Resleeve</div>
                             <div class="plate-url">resleeve.marsphobos.com</div>
                         </div>
@@ -201,10 +199,10 @@
                     <div class="proj-links"><a class="proj-link" href="/projects/resleeve/">Read the Resleeve case study</a><a class="proj-link" href="https://resleeve.marsphobos.com" target="_blank" rel="noopener noreferrer">Make a wallpaper with Resleeve</a></div>
                 </article>
 
-                <article class="card reveal">
+                <article class="card reveal" data-project-kind="infra">
                     <figure class="proj-media">
                         <div class="plate shot" style="background-image:url('/assets/projects/prelude.jpg')">
-                            <div class="plate-top"><span>Backend service - 2026</span><span class="stage prod">Production</span></div>
+
                             <div class="plate-word">Prelude</div>
                             <div class="plate-url">Shared music catalogue</div>
                         </div>
@@ -216,10 +214,10 @@
                     <div class="proj-links"><a class="proj-link" href="/projects/prelude/">Read the Prelude case study</a><a class="proj-link" href="/posts/building-prelude/">Read the build log</a></div>
                 </article>
 
-                <article class="card reveal">
+                <article class="card reveal" data-project-kind="product">
                     <figure class="proj-media">
                         <div class="plate shot" style="background-image:url('/assets/projects/score.jpg')">
-                            <div class="plate-top"><span>Web app</span><span class="stage dev">Beta</span></div>
+                            <div class="plate-top"><span class="stage dev">Beta</span></div>
                             <div class="plate-word">Score</div>
                             <div class="plate-url">Music ranking &amp; scoring</div>
                         </div>
@@ -231,10 +229,10 @@
                     <div class="proj-links"><a class="proj-link" href="/projects/score/">Read the Score case study</a></div>
                 </article>
 
-                <article class="card reveal">
+                <article class="card reveal" data-project-kind="tools">
                     <figure class="proj-media">
                         <div class="plate shot" style="background-image:url('/assets/projects/lodestone.jpg')">
-                            <div class="plate-top"><span>Desktop - Open source</span><span class="stage prod">Released</span></div>
+
                             <div class="plate-word">Lodestone</div>
                             <div class="plate-url">Minecraft mod manager</div>
                         </div>
@@ -253,7 +251,7 @@
     <!-- ===== CONTACT ===== -->
     <section class="section contact" id="contact">
         <div class="container">
-            <span class="eyebrow reveal">Contact</span>
+
             <h2 class="reveal">Let's build something<span class="dot">.</span></h2>
             <a class="contact-email reveal" href="mailto:dev@marsphobos.com">dev@marsphobos.com</a>
             <div class="contact-foot reveal">
@@ -277,5 +275,6 @@
 </footer>
 
 <script src="/main.js"></script>
+<script src="/project-filter.js" defer></script>
 </body>
 </html>

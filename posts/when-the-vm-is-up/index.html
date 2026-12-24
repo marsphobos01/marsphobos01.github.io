@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>When the VM is up but the application is down - Morgan Bennett</title>
+    <meta name="description" content="A Score outage that turned out to be a private network expiry, and what it taught me about checking dependencies."><meta name="theme-color" content="#141c24">
+    <link rel="canonical" href="https://www.marsphobos.com/posts/when-the-vm-is-up/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="article"><meta property="og:title" content="When the VM is up but the application is down">
+    <meta property="og:description" content="A Score outage that turned out to be a private network expiry, and what it taught me about checking dependencies."><meta property="og:url" content="https://www.marsphobos.com/posts/when-the-vm-is-up/">
+    <meta property="og:image" content="https://www.marsphobos.com/assets/projects/deimos-preview.webp">
+    <meta property="article:published_time" content="2026-12-24T00:00:00+00:00">
+    <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="When the VM is up but the application is down">
+    <meta name="twitter:description" content="A Score outage that turned out to be a private network expiry, and what it taught me about checking dependencies."><meta name="twitter:image" content="https://www.marsphobos.com/assets/projects/deimos-preview.webp">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "When the VM is up but the application is down", "description": "A Score outage that turned out to be a private network expiry, and what it taught me about checking dependencies.", "image": "https://www.marsphobos.com/assets/projects/deimos-preview.webp", "datePublished": "2026-12-24T00:00:00+00:00", "dateModified": "2026-12-24T00:00:00+00:00", "url": "https://www.marsphobos.com/posts/when-the-vm-is-up/", "mainEntityOfPage": "https://www.marsphobos.com/posts/when-the-vm-is-up/", "author": {"@type": "Person", "name": "Morgan Bennett", "url": "https://www.marsphobos.com/"}, "keywords": "Tailscale, PostgreSQL, networking, incident response, Proxmox, observability"}</script>
+    <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/atlas.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+
+<header class="site-header" id="header">
+    <div class="container nav">
+        <a href="/" class="brand">Morgan Bennett</a>
+        <nav class="nav-links" id="navLinks" aria-label="Primary">
+            <a href="/">Home</a>
+            <a href="/projects/">Projects</a>
+            <a href="/services/">Services</a>
+            <a href="/blog/" aria-current="page">Blog</a>
+            <a href="/about/">About</a>
+            <a href="/#contact">Contact</a>
+        </nav>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+</header>
+
+<main id="main-content" tabindex="-1"><article class="article"><div class="container"><div class="article-inner"><a class="back-link" href="/blog/">&larr; Back to blog</a><div class="meta"><time datetime="2026-12-24">24 Dec 2026</time><span>3 min read</span></div><h1>When the VM is up but the application is down</h1><div class="article-body"><p>One of the things I enjoy about self-hosting is that when something breaks, the problem is rarely as simple as "the website is down." On 23 December, Score stopped responding properly even though the virtual machine hosting the application was still running.</p>
+<p>It would have been easy to restart the web service or blame the public tunnel. Neither would have addressed the actual issue.</p>
+<h2>Start with what is known</h2>
+<p>The application VM was reachable. That narrowed the problem down, but it didn't prove that the application itself was healthy. The important observation was that the server was timing out while trying to connect to PostgreSQL, rather than failing to load its own code or refusing connections from the public internet.</p>
+<p>Score uses a separate database service, accessed over a private network. The database VM was not simply another process running on the Score machine; it was a separate dependency with its own connectivity.</p>
+<div class="article-path" aria-label="Service dependency: request reaches the Score application, which requires a reachable PostgreSQL database through the private network"><span>Browser</span><i aria-hidden="true">›</i><span>Score application</span><i aria-hidden="true">›</i><span>Private network</span><i aria-hidden="true">›</i><span>PostgreSQL</span></div>
+<p>That meant the next useful question was not whether the database machine was powered on. It was whether the application could actually reach the database endpoint it was configured to use.</p>
+<h2>The expired key</h2>
+<p>The database VM's Tailscale node key had expired. The virtual machine itself was still there, but its membership of the private network was no longer usable in the way Score expected. From the point of view of the application, PostgreSQL had disappeared behind a network timeout.</p>
+<p>Reauthenticating the database VM restored the private connection. Score returned a successful HTTP response again, and the database connection was reachable. There was no need to rebuild the application, change firewall rules or expose the database directly to the internet.</p>
+<p>That last point matters. The fact that private access is temporarily broken is not a good reason to make a service public. Restoring the intended security boundary was the correct fix.</p>
+<h2>What the monitoring missed</h2>
+<p>A basic uptime check would show the application host as reachable and leave you wondering why the site wasn't working. A public HTTP check would tell you the opposite part of the story: the user-facing application wasn't responding normally. Both observations were true.</p>
+<p>The useful diagnostic signal comes from putting them together with the dependency chain. If the VM responds, the application fails and the database connection times out, you have a much smaller area to investigate. You can then find a specific cause rather than randomly restarting components.</p>
+<p>I've since checked the other related private-network node expiries, as the same issue could affect more than one service. I also want those expiry dates visible alongside the rest of the lab's maintenance information. A node key is not the same as a TLS certificate, and neither is a measurement of application health.</p>
+<h2>The lesson</h2>
+<p>Monitoring should help distinguish problems, not just announce that something is wrong. A healthy host, reachable network, successful application response and available database are different checks. When they disagree, that disagreement is often the most valuable information you have.</p>
+<p>This is also why one of the features in <a href="/posts/building-deimos-os/">Deimos OS</a> is a dependency view. I want to see the services that depend on a component, and understand what could be affected if it failed, without changing live infrastructure to test a hypothetical problem.</p>
+<p>The outage was a small problem in the end. But it made the difference between hosting an application and operating an application very real.</p></div></div></div></article></main>
+<footer>
+    <div class="container footer-grid">
+        <span>&copy; <span id="year">2026</span> Morgan Bennett - mars_phobos</span>
+        <a href="#top">Back to top</a>
+    </div>
+</footer>
+
+<script src="/main.js"></script>
+</body>
+</html>

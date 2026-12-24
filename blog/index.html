@@ -6,7 +6,7 @@
 <title>Blog - Morgan Bennett | Build Logs &amp; Engineering Notes</title>
     <meta name="description" content="Build logs and engineering write-ups by Morgan Bennett, full-stack developer - how I design, build and ship real projects in Python, Rust and TypeScript, and what I learned along the way.">
     <meta name="author" content="Morgan Bennett">
-    <meta name="theme-color" content="#f0ebe8">
+    <meta name="theme-color" content="#141c24">
     <link rel="canonical" href="https://www.marsphobos.com/blog/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
@@ -66,11 +66,8 @@
       ]
     }
     </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/atlas.css">
 </head>
 <body id="top">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -93,7 +90,7 @@
 
 <main id="main-content" tabindex="-1">
     <div class="container page-head">
-        <span class="eyebrow reveal">Blog</span>
+
         <h1 class="reveal">Blog<span class="dot">.</span></h1>
         <p class="reveal">Thoughts on the things I build - what I was trying to do, what broke along the way, and what I'd do differently next time.</p>
     </div>
@@ -103,10 +100,21 @@
             <div class="posts">
 
                 <!-- POST: duplicate this block + the matching post page for each new entry -->
+
+                <a class="post-row reveal" href="/posts/building-deimos-os/">
+                    <time class="post-date" datetime="2026-12-24">24 Dec 2026</time>
+                    <div class="post-main"><h3>Building Deimos OS: monitoring without guessing</h3><p>Why I built a private homelab dashboard, how SNMP port bandwidth works and why missing readings should stay missing.</p></div><span class="post-arrow">-&gt;</span>
+                </a>
+
+                <a class="post-row reveal" href="/posts/when-the-vm-is-up/">
+                    <time class="post-date" datetime="2026-12-24">24 Dec 2026</time>
+                    <div class="post-main"><h3>When the VM is up but the application is down</h3><p>A Score outage that turned out to be a private network expiry, and what it taught me about checking dependencies.</p></div><span class="post-arrow">-&gt;</span>
+                </a>
+
                 <a class="post-row reveal" href="/posts/building-prelude/">
                     <time class="post-date" datetime="2026-06-29T00:00:00+01:00">29 Jun 2026</time>
                     <div class="post-main">
-                        <span class="post-tag">Project</span>
+
                         <h3>Building Prelude: a shared music catalogue for the whole stack</h3>
                         <p>Why I pulled the music layer out of my apps into one service - a self-caching, rate-limited MusicBrainz gateway built on FastAPI, Postgres, Redis and Celery, and the invisible piece the rest of the stack runs on.</p>
                     </div>
@@ -117,7 +125,7 @@
 
                     <time class="post-date" datetime="2026-06-27T00:00:00+01:00">27 Jun 2026</time>
                     <div class="post-main">
-                        <span class="post-tag">Project</span>
+
                         <h3>Remastering Resleeve: rebuilding it properly</h3>
                         <p>How I rebuilt Resleeve from scratch - ditching Bootstrap for a custom wizard UI, three layout templates, server-side Pillow rendering, and a full mobile overhaul.</p>
                     </div>
@@ -127,7 +135,7 @@
                 <a class="post-row reveal" href="/posts/building-resleeve/">
                     <time class="post-date" datetime="2026-06-25T00:00:00+01:00">25 Jun 2026</time>
                     <div class="post-main">
-                        <span class="post-tag">Project</span>
+
                         <h3>Building Resleeve: turning albums into wallpapers</h3>
                         <p>How a small idea - "I wish I had a clean poster of this album" - turned into a Python web app that composes artwork, tracklists and runtime into a downloadable wallpaper.</p>
                     </div>
@@ -137,7 +145,7 @@
                 <a class="post-row reveal" href="/posts/welcome/">
                     <time class="post-date" datetime="2026-06-25T00:00:00+01:00">25 Jun 2026</time>
                     <div class="post-main">
-                        <span class="post-tag">Note</span>
+
                         <h3>Welcome - why I'm writing this blog</h3>
                         <p>A quick first post on what this space is for: build logs, lessons from shipping real projects, and the occasional deep-dive into something I got nerd-sniped by.</p>
                     </div>

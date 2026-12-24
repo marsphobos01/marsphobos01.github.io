@@ -6,7 +6,7 @@
     <title>About Morgan Bennett | Full-Stack Developer &amp; Networks Student</title>
     <meta name="description" content="About Morgan Bennett, a full-stack developer and Networks &amp; Cybersecurity student building Python, Rust and TypeScript projects on self-hosted Proxmox and Docker infrastructure.">
     <meta name="author" content="Morgan Bennett">
-    <meta name="theme-color" content="#f0ebe8">
+    <meta name="theme-color" content="#141c24">
     <link rel="canonical" href="https://www.marsphobos.com/about/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
@@ -48,11 +48,8 @@
       }
     }
     </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/atlas.css">
 </head>
 <body id="top">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -73,30 +70,48 @@
     </div>
 </header>
 
-<main id="main-content" tabindex="-1">
-    <div class="container page-head page-head--rule">
-        <span class="eyebrow reveal">About</span>
-        <h1 class="reveal">Software, networks, infrastructure<span class="dot">.</span></h1>
-        <p class="reveal">I'm Morgan Bennett, a full-stack developer based between Wakefield and Newcastle, studying Networks &amp; Cybersecurity at Northumbria University.</p>
+<main id="main-content" tabindex="-1" class="about-page">
+    <div class="container page-head about-head">
+        <h1>About me<span class="dot">.</span></h1>
+        <p>I'm Morgan Bennett. I study Networks &amp; Cybersecurity at Northumbria University, build software and look after the systems those applications run on.</p>
+        <div class="about-head-art" aria-hidden="true"><span></span><img src="/assets/atlas/mark.svg" alt=""></div>
     </div>
 
-    <section class="section">
-        <div class="container case-grid">
-            <div class="case-main reveal">
-                <h2>What I build</h2>
-                <p>I design, build and ship production software: Python web apps, REST APIs, Rust desktop tools, client websites and the infrastructure they run on. My work tends to sit where software engineering, useful interfaces and network operations meet.</p>
-                <p>I self-host my own projects on a Proxmox and Docker homelab with segmented networking, firewall rules, Cloudflare DNS and Zero Trust access, and Tailscale for secure remote administration. That means I am not only writing code; I am also responsible for deployment, monitoring, security boundaries and keeping services alive.</p>
-                <h2>Current focus</h2>
-                <p>I am looking for placement, graduate and freelance opportunities across software development, networking and security. The projects here show the range: Resleeve for product-focused Python rendering, Prelude for backend infrastructure, a homelab for operations practice, Lodestone for Rust tooling, and Bespoke Water Solutions for client delivery.</p>
+    <section class="container about-profile-layout" aria-label="Personal profile">
+        <aside class="profile-card reveal">
+            <figure class="profile-photo"><img src="/assets/portrait.jpg" alt="Morgan Bennett" width="1000" height="1250"></figure>
+            <div class="profile-identity"><h2>Morgan Bennett</h2><p>Networks &amp; Cybersecurity undergraduate</p></div>
+            <dl class="profile-facts"><div><dt>Based in</dt><dd>Wakefield &amp; Newcastle</dd></div><div><dt>University</dt><dd>Northumbria</dd></div><div><dt>Looking for</dt><dd>2027–28 placement</dd></div></dl>
+            <div class="profile-actions"><a class="btn btn--accent" href="/Morgan-Bennett-CV.pdf" download>Download CV</a><a class="btn btn--lineInk" href="https://github.com/marsphobos01" target="_blank" rel="noopener noreferrer">GitHub</a><a class="btn btn--lineInk" href="https://www.linkedin.com/in/morgan-bennett-817800295/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+        </aside>
+        <div class="profile-story">
+            <div class="story-intro reveal"><h2>Understanding how things work together<span class="dot">.</span></h2><p>My interests sit where networks, systems and software meet. I enjoy building something useful, then understanding the real infrastructure, connectivity and security that allow it to work.</p><p>I run my own homelab with segmented networking, Linux services, virtualisation, DNS and monitoring. It is where I experiment, troubleshoot failures and put what I study into practice.</p></div>
+            <div class="profile-achievements reveal">
+                <div><span class="achievement-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m3 8 9-5 9 5-9 5-9-5Z"/><path d="M7 10v6l5 3 5-3v-6"/></svg></span><strong>First-class Year 1</strong><span>Northumbria University</span></div>
+                <div><span class="achievement-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="m9 16-1 4 4-2 4 2-1-4M8 10l2 2 5-5"/></svg></span><strong>CCNA 1 completed</strong><span>Cisco Networking Academy</span></div>
             </div>
-            <aside class="case-aside reveal">
-                <figure class="portrait"><img src="/assets/portrait.jpg" alt="Morgan Bennett" width="1000" height="1250"></figure>
-                <div class="case-facts">
-                    <span>Python</span><span>Rust</span><span>TypeScript</span><span>FastAPI</span><span>Flask</span><span>PostgreSQL</span><span>Docker</span><span>Proxmox</span><span>Cloudflare</span><span>CCNA 1</span>
-                </div>
-                <a class="btn btn--accent" href="/Morgan-Bennett-CV.pdf" download>Download CV</a>
-            </aside>
+            <div class="specialism-list">
+                <article class="specialism reveal"><div class="specialism-icon coral"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="16" y="3" width="16" height="13" rx="3"/><rect x="3" y="31" width="14" height="13" rx="3"/><rect x="31" y="31" width="14" height="13" rx="3"/><path d="M24 16v7m-14 8v-8h28v8"/><circle cx="24" cy="23" r="2" fill="currentColor"/></svg></div><div><h3>Networking &amp; security</h3><p>Routing, segmentation, firewall policy, DNS and private remote access.</p><div class="proj-tech"><span>TCP/IP</span><span>VLANs</span><span>OPNsense</span><span>Tailscale</span></div></div></article>
+                <article class="specialism reveal"><div class="specialism-icon blue"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="5" width="34" height="16" rx="4"/><rect x="7" y="27" width="34" height="16" rx="4"/><path d="M13 13h3m-3 22h3M20 13h14M20 35h14"/></svg></div><div><h3>Infrastructure &amp; operations</h3><p>Running and monitoring self-hosted services, virtual machines and storage.</p><div class="proj-tech"><span>Proxmox</span><span>Linux</span><span>Docker</span><span>SNMP</span></div></div></article>
+                <article class="specialism reveal"><div class="specialism-icon mint"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="38" height="31" rx="5"/><path d="M5 16h38M17 23l-5 5 5 5m14-10 5 5-5 5m-4-11-6 13"/></svg></div><div><h3>Software &amp; tools</h3><p>Building applications, backend services and desktop tools from design to deployment.</p><div class="proj-tech"><span>Python</span><span>Django</span><span>FastAPI</span><span>Rust</span></div></div></article>
+            </div>
         </div>
+    </section>
+
+    <section class="section about-practice">
+        <div class="container">
+            <div class="section-head reveal"><div><h2>Learning by doing<span class="dot">.</span></h2><p>A few of the things I've built and learnt from.</p></div><a class="btn btn--lineInk" href="/projects/">All projects</a></div>
+            <div class="practice-grid">
+                <a class="practice-card reveal" href="/projects/homelab/"><div class="practice-image"><img src="/assets/projects/deimos-preview.webp" alt="Deimos OS with sample telemetry" loading="lazy"></div><div><h3>Operating my own infrastructure</h3><p>Read-only switch telemetry, service dependencies, incident history and network troubleshooting in Deimos OS.</p><span class="practice-link">Homelab case study</span></div></a>
+                <a class="practice-card reveal" href="/projects/prelude/"><div class="practice-image"><img src="/assets/projects/prelude.jpg" alt="Prelude catalogue interface" loading="lazy"></div><div><h3>Building resilient services</h3><p>Prelude shares a catalogue between applications, reducing upstream requests through caching and rate limits.</p><span class="practice-link">Prelude case study</span></div></a>
+                <a class="practice-card reveal" href="/projects/bespoke-water-solutions/"><div class="practice-image"><img src="/assets/projects/bespoke.jpg" alt="Bespoke Water Solutions website" loading="lazy"></div><div><h3>Delivering real client work</h3><p>A responsive business site, enquiry form and collaboration with marketing to measure engagement.</p><span class="practice-link">Client case study</span></div></a>
+            </div>
+        </div>
+    </section>
+    <section class="section about-next">
+        <div class="container"><div class="contact-shell reveal">
+            <div><h2>What's next<span class="dot">.</span></h2><p>I'm seeking a placement in networking or IT infrastructure for 2027–28. I'd particularly enjoy hands-on problem solving, infrastructure operations and a team where I can keep learning.</p><a class="contact-email" href="mailto:dev@marsphobos.com">dev@marsphobos.com</a></div><div class="contact-buttons"><a class="btn btn--accent" href="/Morgan-Bennett-CV.pdf" download>Download CV</a><a class="btn btn--lineInk" href="mailto:dev@marsphobos.com">Get in touch</a></div>
+        </div></div>
     </section>
 </main>
 

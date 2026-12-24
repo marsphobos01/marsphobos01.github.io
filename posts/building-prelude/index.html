@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Building Prelude - Morgan Bennett</title>
     <meta name="description" content="How I pulled the music layer out of my apps into Prelude - a self-caching, rate-limited MusicBrainz gateway built on FastAPI, Postgres, Redis and Celery, shared across the whole stack.">
-    <meta name="theme-color" content="#f0ebe8">
+    <meta name="theme-color" content="#141c24">
     <link rel="canonical" href="https://www.marsphobos.com/posts/building-prelude/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
@@ -39,11 +39,8 @@
       "keywords": "Python, FastAPI, Postgres, Redis, Celery, caching, rate limiting, microservice, build log"
     }
     </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/atlas.css">
 </head>
 <body id="top">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -69,7 +66,7 @@
         <div class="container">
             <div class="article-inner">
                 <a class="back-link" href="/blog/">&larr; Back to blog</a>
-                <div class="meta"><time datetime="2026-06-29T00:00:00+01:00">29 Jun 2026</time><span class="tag">Project</span><span>7 min read</span></div>
+                <div class="meta"><time datetime="2026-06-29T00:00:00+01:00">29 Jun 2026</time><span>7 min read</span></div>
                 <h1>Building Prelude: a shared music catalogue for the whole stack</h1>
                 <div class="article-body">
                     <p>For most of this year I've been building two apps at once: <a href="/posts/building-resleeve/">Resleeve</a>, which turns albums into wallpapers, and Score, a music-ranking app. Different products, but both need the same raw material - data about albums, artists and songs. Both were calling MusicBrainz directly, both were re-fetching the same records over and over, and both were quietly competing for the same rate limit.</p>

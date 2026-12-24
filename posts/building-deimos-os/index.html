@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building Deimos OS: monitoring without guessing - Morgan Bennett</title>
+    <meta name="description" content="Why I built a private homelab dashboard, how SNMP port bandwidth works and why missing readings should stay missing."><meta name="theme-color" content="#141c24">
+    <link rel="canonical" href="https://www.marsphobos.com/posts/building-deimos-os/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="article"><meta property="og:title" content="Building Deimos OS: monitoring without guessing">
+    <meta property="og:description" content="Why I built a private homelab dashboard, how SNMP port bandwidth works and why missing readings should stay missing."><meta property="og:url" content="https://www.marsphobos.com/posts/building-deimos-os/">
+    <meta property="og:image" content="https://www.marsphobos.com/assets/projects/deimos-preview.webp">
+    <meta property="article:published_time" content="2026-12-24T00:00:00+00:00">
+    <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Building Deimos OS: monitoring without guessing">
+    <meta name="twitter:description" content="Why I built a private homelab dashboard, how SNMP port bandwidth works and why missing readings should stay missing."><meta name="twitter:image" content="https://www.marsphobos.com/assets/projects/deimos-preview.webp">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Building Deimos OS: monitoring without guessing", "description": "Why I built a private homelab dashboard, how SNMP port bandwidth works and why missing readings should stay missing.", "image": "https://www.marsphobos.com/assets/projects/deimos-preview.webp", "datePublished": "2026-12-24T00:00:00+00:00", "dateModified": "2026-12-24T00:00:00+00:00", "url": "https://www.marsphobos.com/posts/building-deimos-os/", "mainEntityOfPage": "https://www.marsphobos.com/posts/building-deimos-os/", "author": {"@type": "Person", "name": "Morgan Bennett", "url": "https://www.marsphobos.com/"}, "keywords": "homelab, SNMP, Proxmox, OPNsense, network monitoring, Django"}</script>
+    <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/atlas.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+
+<header class="site-header" id="header">
+    <div class="container nav">
+        <a href="/" class="brand">Morgan Bennett</a>
+        <nav class="nav-links" id="navLinks" aria-label="Primary">
+            <a href="/">Home</a>
+            <a href="/projects/">Projects</a>
+            <a href="/services/">Services</a>
+            <a href="/blog/" aria-current="page">Blog</a>
+            <a href="/about/">About</a>
+            <a href="/#contact">Contact</a>
+        </nav>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+</header>
+
+<main id="main-content" tabindex="-1"><article class="article"><div class="container"><div class="article-inner"><a class="back-link" href="/blog/">&larr; Back to blog</a><div class="meta"><time datetime="2026-12-24">24 Dec 2026</time><span>3 min read</span></div><h1>Building Deimos OS: monitoring without guessing</h1><div class="article-body"><p>I've been running more and more of my own infrastructure, and eventually I realised that the information I needed was scattered everywhere. If a service stopped working, I would be jumping between the firewall, the switch, the hypervisor and the NAS, trying to figure out where the problem actually was.</p>
+<p>Deimos OS started as an internal launcher for those services. The idea grew into something a bit more interesting - a single place to understand the state of the lab, not just somewhere to open other dashboards.</p>
+<figure class="case-inline-image"><img src="/assets/projects/deimos-preview.webp" alt="Deimos OS dashboard with illustrative network and infrastructure data" loading="lazy"><figcaption>The Deimos interface with sample data, rather than live private infrastructure details.</figcaption></figure>
+<h2>What a health check actually tells you</h2>
+<p>A successful ping tells you that something answered an ICMP echo request. That is useful, but it doesn't tell you whether a DNS lookup works, whether an application can connect to its database, or whether a service can return a useful response. Treating all of these things as one green light makes the dashboard look nice and gives you very little information when something goes wrong.</p>
+<p>Deimos keeps those observations separate. It measures the network path from the collector, checks configured services independently and brings in read-only information about virtual machines and storage. There is a big difference between a host that's running and an application that's usable, so the interface tries to make that difference visible.</p>
+<h2>Getting useful information out of the switch</h2>
+<p>The managed switch was particularly interesting. I wanted a physical port map that reflected the actual hardware, including links, negotiated speed, errors, and how much data was currently moving. Not an animated graphic that just assumed a link was busy because the cable was plugged in.</p>
+<p>SNMP is ideal for that job. The switch exposes counters via the interface MIB, but a counter isn't a live speed reading. To calculate a rate, you need two valid samples, subtract the earlier counter from the later one, multiply by eight to turn bytes into bits, and divide by the elapsed time. The result can then be displayed in bits, kilobits or megabits per second.</p>
+<p>A switch port can negotiate at 1 Gb/s and report only 90 kb/s of traffic while the network is quiet. Those are two completely different things: link capacity and measured utilisation. I wanted both visible in the interface.</p>
+<p>There were some practical compatibility issues too. On my switch the bulk table request returned an incomplete interface table. Switching to targeted SNMP walks and GETNEXT returned all 18 physical port descriptions. That was a useful reminder that a protocol being supported doesn't mean every device behaves exactly like the example in the documentation.</p>
+<h2>Making the charts honest</h2>
+<p>Network counters can reset, devices can restart, and a polling interval can be missed. Drawing a line through an unknown period makes it look as if something was measured when it wasn't. Deimos leaves gaps in the history instead, and avoids producing a rate if the counter continuity can't be established.</p>
+<p>The charts also have adjustable time windows. Over a longer window, a raw line through every sample can turn into a wall of noise. The trend shows the median within each interval, while the observed range makes spikes visible. Zoom in to a shorter window when the individual readings matter.</p>
+<h2>Why it stays private</h2>
+<p>The dashboard is for operating my own lab, not for publishing internal device information. The collectors use scoped read-only access, and the management interface stays behind private remote access. Deimos does not need to reconfigure the switch or firewall to describe what they are doing.</p>
+<p>The next thing I'd like to improve is deeper dependency visibility, particularly when a service is alive but something it relies on isn't. That's a much more interesting problem than adding another green status indicator.</p>
+<p>For the overall architecture, see the <a href="/projects/homelab/">homelab case study</a>.</p></div></div></div></article></main>
+<footer>
+    <div class="container footer-grid">
+        <span>&copy; <span id="year">2026</span> Morgan Bennett - mars_phobos</span>
+        <a href="#top">Back to top</a>
+    </div>
+</footer>
+
+<script src="/main.js"></script>
+</body>
+</html>
